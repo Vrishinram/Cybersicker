@@ -11,6 +11,8 @@ import {
   Loader2,
   X,
   Sparkles,
+  ExternalLink,
+  Check,
 } from "lucide-react";
 
 import Header from "../components/Header";
@@ -102,6 +104,27 @@ export default function Home() {
   const [inputError, setInputError] = useState(false);
   const [blockedIps, setBlockedIps] = useState<Set<string>>(new Set());
   const [fileUploadLoading, setFileUploadLoading] = useState(false);
+  const [showAiModal, setShowAiModal] = useState<boolean>(false);
+  const [customApiKey, setCustomApiKey] = useState<string>("");
+  const [aiKeyInput, setAiKeyInput] = useState<string>("");
+
+  // Load custom API key from localStorage
+  useEffect(() => {
+    try {
+      const savedKey = typeof window !== "undefined" ? localStorage.getItem("cybersicker_ai_key") || "" : "";
+      if (savedKey) {
+        setCustomApiKey(savedKey);
+        setAiKeyInput(savedKey);
+        if (savedKey.startsWith("gsk_")) {
+          setModelName("GROQ (LLAMA 3.3 70B)");
+        } else {
+          setModelName("GEMINI 2.5 FLASH");
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Rotating placeholder interval
   useEffect(() => {
@@ -564,13 +587,20 @@ ${d.top_anomalous_endpoints?.length
       return;
     }
 
-    addLog("info", `{"event":"DISPATCHING_INSTRUCTION","prompt":"${textToSend.slice(0, 48)}..."}`);
+    if (customApiKey) {
+      addLog("info", `{"event":"AI_ENGINE_DISPATCH","provider":"${customApiKey.startsWith("gsk_") ? "Groq" : "Gemini"}","status":"IN_FLIGHT"}`);
+    } else {
+      addLog("info", `{"event":"DISPATCHING_INSTRUCTION","prompt":"${textToSend.slice(0, 48)}..."}`);
+    }
 
     try {
       const resp = await fetch(`${API_BASE}/api/chat`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: textToSend }),
+        headers: {
+          "Content-Type": "application/json",
+          ...(customApiKey ? { "x-ai-key": customApiKey } : {}),
+        },
+        body: JSON.stringify({ message: textToSend, apiKey: customApiKey }),
       });
       const data = await resp.json();
 
@@ -615,6 +645,8 @@ ${d.top_anomalous_endpoints?.length
         uptime={uptime}
         onResetSession={resetSession}
         modelName={modelName}
+        onOpenAiModal={() => setShowAiModal(true)}
+        hasCustomKey={Boolean(customApiKey)}
       />
 
       {/* ═══════════ 3. INTEGRATED TELEMETRY BAR ═══════════ */}
@@ -823,6 +855,130 @@ ${d.top_anomalous_endpoints?.length
                 {toolLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 <span>Execute Tool</span>
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ═══════════ 6. AI ENGINE & CHATBOT CONFIGURATION MODAL ═══════════ */}
+      {showAiModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-modal-backdrop">
+          <div className="surface-elevated max-w-lg w-full p-6 animate-modal-in border border-[var(--border-distinct)] shadow-2xl rounded-lg">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border-subtle)]">
+              <h3 className="font-heading font-bold text-sm text-[var(--text-high)] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[var(--accent-light)]" />
+                <span>AI Engine &amp; Chatbot Configuration</span>
+              </h3>
+              <button
+                onClick={() => setShowAiModal(false)}
+                className="text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer p-1 rounded hover:bg-white/5"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <p className="text-xs text-[var(--text-medium)] leading-relaxed">
+                  Connect a cloud LLM to unlock <strong>full open-ended conversational AI</strong> on the Vercel deployment. Ask any cybersecurity question, generate defensive scripts, or investigate threats in real time.
+                </p>
+              </div>
+
+              {/* Engine Status Card */}
+              <div className="p-3 rounded bg-[var(--surface-base)] border border-[var(--border-subtle)] font-mono text-[0.72rem] space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--text-muted)]">Active Engine:</span>
+                  <span className={`font-semibold flex items-center gap-1.5 ${customApiKey ? "text-[#00ff9d]" : apiStatus === "online" ? "text-cyan-400" : "text-amber-400"}`}>
+                    <span className={`w-2 h-2 rounded-full ${customApiKey ? "bg-[#00ff9d] animate-pulse" : apiStatus === "online" ? "bg-cyan-400" : "bg-amber-400"}`} />
+                    {customApiKey ? (customApiKey.startsWith("gsk_") ? "GROQ (LLAMA 3.3 70B)" : "GOOGLE GEMINI 2.5 FLASH") : apiStatus === "online" ? modelName : "SMART BLUE-TEAM HEURISTICS"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[0.68rem] text-[var(--text-muted)]">
+                  <span>Storage Mode:</span>
+                  <span>Browser LocalStorage (Client-Side &amp; Private)</span>
+                </div>
+              </div>
+
+              {/* API Key Input */}
+              <div>
+                <label className="block font-mono text-[0.68rem] text-[var(--text-muted)] uppercase mb-1.5">
+                  Google Gemini (or Groq) API Key:
+                </label>
+                <input
+                  type="password"
+                  value={aiKeyInput}
+                  onChange={(e) => setAiKeyInput(e.target.value)}
+                  placeholder="Paste AIzaSy... (Gemini) or gsk_... (Groq)"
+                  className="input-field w-full px-3 py-2 text-xs font-mono focus:ring-1 focus:ring-[var(--accent-light)]"
+                />
+                <div className="flex items-center justify-between mt-2 text-[0.68rem] text-[var(--text-muted)]">
+                  <span>No key? Get one free with zero credit card:</span>
+                  <a
+                    href="https://aistudio.google.com/app/apikey"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--accent-light)] hover:underline flex items-center gap-1 font-semibold"
+                  >
+                    <span>Google AI Studio</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Quick instructions */}
+              <div className="p-2.5 rounded bg-black/30 border border-[var(--border-subtle)] text-[0.68rem] text-[var(--text-muted)] leading-relaxed space-y-1">
+                <div>&bull; <strong>Gemini Free Tier:</strong> Free 15 RPM with zero credit card at Google AI Studio.</div>
+                <div>&bull; <strong>Groq:</strong> Ultra-fast Llama 3.3 inference (keys starting with <code className="text-cyan-400 font-mono">gsk_</code>).</div>
+                <div>&bull; <strong>Local Backend:</strong> If running locally on port 8000, Cybersicker connects to Ollama automatically.</div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)]">
+                {customApiKey ? (
+                  <button
+                    onClick={() => {
+                      localStorage.removeItem("cybersicker_ai_key");
+                      setCustomApiKey("");
+                      setAiKeyInput("");
+                      setModelName(apiStatus === "online" ? "OLLAMA (LLAMA3.2)" : "SMART BLUE-TEAM AGENT");
+                      addLog("info", '{"event":"AI_ENGINE_KEY_CLEARED","mode":"OFFLINE_HEURISTICS"}');
+                    }}
+                    className="text-xs text-[var(--status-danger)] hover:underline cursor-pointer font-mono"
+                  >
+                    Clear Saved Key
+                  </button>
+                ) : (
+                  <span className="text-[0.68rem] text-[var(--text-muted)] font-mono">No key saved</span>
+                )}
+
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setShowAiModal(false)}
+                    className="btn-secondary text-xs px-3 py-1.5 cursor-pointer"
+                  >
+                    Close
+                  </button>
+                  <button
+                    onClick={() => {
+                      const trimmed = aiKeyInput.trim();
+                      if (trimmed) {
+                        localStorage.setItem("cybersicker_ai_key", trimmed);
+                        setCustomApiKey(trimmed);
+                        if (trimmed.startsWith("gsk_")) {
+                          setModelName("GROQ (LLAMA 3.3 70B)");
+                        } else {
+                          setModelName("GEMINI 2.5 FLASH");
+                        }
+                        addLog("info", `{"event":"AI_ENGINE_CONFIGURED","provider":"${trimmed.startsWith("gsk_") ? "Groq" : "Gemini"}","status":"ACTIVE"}`);
+                      }
+                      setShowAiModal(false);
+                    }}
+                    className="btn-primary text-xs px-4 py-1.5 cursor-pointer flex items-center gap-1.5"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Save &amp; Activate</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
