@@ -70,21 +70,23 @@ const TOOL_CONFIGS: Record<string, ToolConfig> = {
 };
 
 const PRESET_CHIPS = [
-  { label: "Multi-Vector Triage", prompt: "Analyze IP 185.220.101.43 and query CVE-2024-3094" },
-  { label: "Agent Capabilities", prompt: "Hello Cybersicker, what are your core capabilities as a SOC agent?" },
-  { label: "Autoencoder Architecture", prompt: "Explain how an autoencoder detects anomalies in network flows" },
-  { label: "SSH Hardening SOP", prompt: "How do I secure an SSH server on port 22 against brute force?" },
-  { label: "SYN Flood Mitigation", prompt: "What is the containment playbook for SYN flood attack?" },
-  { label: "Clean Public DNS", prompt: "Analyze IP 8.8.8.8" },
+  { label: "🛡️ Am I Hacked?", prompt: "How do I know if my phone or computer has been hacked, and what should I do?" },
+  { label: "📧 Spot Fake Scams", prompt: "How can I spot a fake phishing email or suspicious link?" },
+  { label: "🔒 Safe Passwords", prompt: "What is the easiest and safest way to create unbreakable passwords?" },
+  { label: "🏰 Explain Security Like I'm 5", prompt: "Explain how cybersecurity, firewalls, and hacker defense work in simple everyday terms" },
+  { label: "☕ Public Wi-Fi Safety", prompt: "Is it safe to use free Wi-Fi at a coffee shop or airport?" },
+  { label: "⚡ Multi-Vector Triage (Pro)", prompt: "Analyze IP 185.220.101.43 and query CVE-2024-3094" },
+  { label: "🛠️ 5 Core Tools", prompt: "What tools do you have available?" },
+  { label: "🌐 Check Public DNS", prompt: "Analyze IP 8.8.8.8" },
 ];
 
 const ROTATING_PLACEHOLDERS = [
+  "Ask anything: 'How do I know if my phone is hacked?'...",
+  "Ask anything: 'How do I spot a fake scam email?'...",
   "e.g., 'Analyze IP 185.220.101.43 and query CVE-2024-3094'...",
-  "e.g., 'Hello Cybersicker, what are your core capabilities as a SOC agent?'...",
-  "e.g., 'Explain how an autoencoder detects anomalies in network flows'...",
-  "e.g., 'How do I secure an SSH server on port 22 against brute force?'...",
-  "e.g., 'What is the containment playbook for SYN flood attack?'...",
-  "e.g., 'Resolve MAC B8:27:EB:AA:BB:CC and inspect hardware identity'...",
+  "Ask anything: 'Is free coffee shop Wi-Fi safe?'...",
+  "Ask anything: 'Explain how cybersecurity works in simple words'...",
+  "e.g., 'What tools do you have available?'...",
 ];
 
 export default function Home() {

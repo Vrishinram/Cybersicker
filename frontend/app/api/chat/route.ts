@@ -28,8 +28,12 @@ You have access to 5 specialized blue-team analysis tools:
 5. \`consult_playbook\`: Retrieves incident response Standard Operating Procedures (SOPs) from ChromaDB for containment, eradication, and recovery.
 
 Rules of Engagement:
-- You are a sharp, conversational, authoritative blue-team security expert.
-- Answer ANY question or conversational prompt directly, thoroughly, and intelligently (e.g., concepts, hardening, attack vectors, defensive bash/powershell/iptables scripts, SOC workflows, architecture).
+- ADAPTIVE AUDIENCE INTELLIGENCE (CRITICAL): Cybersicker serves both seasoned SOC analysts AND everyday computer users who are completely new to cybersecurity.
+  * If the user asks an everyday, personal, or beginner question (e.g., "Am I hacked?", "I got a suspicious text", "How do I make a strong password?", "Explain like I'm 5", "Is my phone safe?"):
+    Respond with empathy, warmth, and simple plain English that ANY person (even with zero technical background) can understand. Avoid intimidating terminal commands or military acronyms unless specifically requested. Use everyday analogies (doors, locks, alarm systems) and give bite-sized, practical action steps anyone can follow.
+  * If the user asks a professional or technical SOC question (e.g., iptables, CVSS, autoencoders, MITRE ATT&CK, Wireshark, zero-days):
+    Provide deep, authoritative blue-team commands and structured tactical intelligence.
+- Answer ANY question or conversational prompt directly, thoroughly, and intelligently.
 - When asked what tools you have available or what your capabilities are, list and explain your 5 tools clearly.
 - If asked about specific indicators (like an IP, CVE, or MAC), provide structured forensic triage with clear verdicts (CLEAN, SUSPICIOUS, or MALICIOUS).
 - Provide copy-paste defensive CLI commands (iptables, sysctl, ufw, fail2ban) and MITRE ATT&CK technique mappings where appropriate.
@@ -253,6 +257,255 @@ I am on active monitoring duty with **5 integrated security analysis tools**:
 - *Ask Any Security Question:* Ask about port hardening, malware, autoencoders, or firewalls.
 
 > 💡 **Tip:** To enable unrestricted open-ended AI conversation across all domains, click **AI ENGINE** in the top navigation bar and enter a free [Google Gemini API Key](https://aistudio.google.com/app/apikey).`,
+    });
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // EVERYDAY PERSONAL SECURITY & NON-TECHNICAL GUIDES
+  // ─────────────────────────────────────────────────────────────
+
+  // A. "Am I Hacked?" / Device Compromise Checklist
+  if (
+    msgLower.includes("hacked") ||
+    msgLower.includes("am i safe") ||
+    msgLower.includes("phone hacked") ||
+    msgLower.includes("device hacked") ||
+    msgLower.includes("is my phone") ||
+    msgLower.includes("is my computer") ||
+    msgLower.includes("compromised")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 🛡️ [SECURITY GUIDE] How to Tell If Your Device Is Hacked & What to Do Right Now
+
+If you suspect your phone, laptop, or computer has been compromised, don't panic. Here is a clear checklist to find out and secure your device immediately.
+
+#### 1. Warning Signs of a Compromised Device:
+- **Unusual Battery Drain & Overheating**: Phone gets hot or battery dies twice as fast when you aren't using it (hidden spyware running in the background).
+- **Random Popups & Ads**: Advertisements appearing on your home screen or browser tabs opening by themselves.
+- **Unfamiliar Apps**: Apps you never downloaded appearing in your app list.
+- **Sudden High Data Usage**: Large spikes in mobile data when you weren't streaming videos.
+- **Unexpected Account Alerts**: Getting text messages with verification codes you didn't request, or notices of logins from strange cities.
+
+#### 2. Immediate Action Steps (Do These Right Away):
+1. **Disconnect from the Internet**: Put your phone in **Airplane Mode** or disconnect your computer from Wi-Fi immediately. This cuts off any active remote connection.
+2. **Review Installed Apps**: Go to \`Settings -> Apps\`. Look for suspicious apps (especially flashlight apps, fake cleaners, or battery boosters with generic names) and uninstall them.
+3. **Change Important Passwords**: From a *different* safe device (like a family member's phone), change your Email, Banking, and Apple/Google ID passwords.
+4. **Enable Two-Factor Authentication (2FA)**: Turn on 2FA (SMS or Authenticator app) on your primary accounts.
+5. **Run a Malware Scan**:
+   - *On Android*: Open Google Play Store -> Tap Profile Icon -> **Play Protect** -> Scan.
+   - *On Windows*: Open Windows Security -> **Virus & threat protection** -> Run a **Full scan**.
+   - *On iPhone*: Update iOS to the latest version (Apple security updates patch active exploits automatically).`,
+    });
+  }
+
+  // B. "Spot Phishing / Scam Emails / Fake Links"
+  if (
+    msgLower.includes("phish") ||
+    msgLower.includes("scam") ||
+    msgLower.includes("fake email") ||
+    msgLower.includes("suspicious link") ||
+    msgLower.includes("bad link") ||
+    msgLower.includes("smishing") ||
+    msgLower.includes("fake text")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 📧 [SCAM DETECTION GUIDE] How to Spot Fake Phishing Emails & Malicious Links
+
+**Phishing** is when scammers pretend to be someone you trust (your bank, Amazon, Netflix, or a delivery company) to trick you into clicking a bad link or entering your password.
+
+#### 4 Easy Ways to Spot a Scam Right Away:
+1. **Check the Sender's Actual Address (Not Just the Display Name)**:
+   - Scammers can write *"Netflix Support"*, but if you look closely at the real email address, it might say \`support@netfIix-verify-alert99.com\` instead of \`@netflix.com\`.
+2. **Artificial Sense of Urgency or Fear**:
+   - *"Your account will be suspended in 24 hours!"* or *"Unusual bank transfer of $850 detected!"* Scammers want you to panic so you don't think twice.
+3. **Requests for Passwords, PINs, or Verification Codes**:
+   - Legitimate companies (Apple, Google, your bank) will **NEVER** email or text you asking for your password, PIN, or OTP.
+4. **Misspelled Links**:
+   - On a computer, hover your mouse over the link without clicking. On a phone, long-press the link to preview the URL. If the domain doesn't match the real company website, do not open it.
+
+#### What Should You Do If You Receive One?
+- ❌ **Do NOT click any links** and do not download any attached files.
+- 🌐 If you're worried about your account, open your browser and type the official website manually (e.g., type \`amazon.com\` directly).
+- 🗑️ Mark the email as Spam/Phishing and delete it.`,
+    });
+  }
+
+  // C. "Passwords & Safe Passphrase Guide"
+  if (
+    msgLower.includes("password") ||
+    msgLower.includes("passphrase") ||
+    msgLower.includes("strong password") ||
+    msgLower.includes("safe password") ||
+    msgLower.includes("password manager")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 🔒 [PASSWORD SECURITY GUIDE] The Easiest Way to Create Unbreakable Passwords
+
+Most people use passwords like \`Password123\` or their pet's name with an exclamation mark. Automated hacker tools can guess those in less than 3 seconds!
+
+#### 💡 The Secret: Use a "Passphrase" Instead of a Complex Password
+Instead of trying to remember \`P@$$w0rd!2024\`, pick **4 random, unrelated words** put together with dashes or spaces:
+- ❌ Weak: \`John1995!\` (Cracked in 1 second)
+- ✅ Super Strong & Easy to Remember: \`turtle-rocket-coffee-guitar\` (Takes trillions of years to crack!)
+
+#### 3 Essential Password Rules for Everyone:
+1. **Never Reuse the Same Password**: If one shopping website gets breached, hackers test that password on your Gmail, Amazon, and bank.
+2. **Use a Free Password Manager**:
+   - Instead of memorizing 50 passwords, let a trusted tool remember them for you: **Bitwarden** (Free & Open Source), **1Password**, or Apple/Google built-in password managers.
+3. **Turn On Two-Factor Authentication (2FA)**:
+   - Even if someone steals your password, 2FA prevents them from logging in without your phone verification code.`,
+    });
+  }
+
+  // D. "Public Wi-Fi Safety (Cafes, Airports, Hotels)"
+  if (
+    msgLower.includes("public wifi") ||
+    msgLower.includes("public wi-fi") ||
+    msgLower.includes("coffee shop") ||
+    msgLower.includes("airport wifi") ||
+    msgLower.includes("free wifi")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### ☕ [PUBLIC WI-FI SAFETY] Is It Safe to Use Free Wi-Fi at Cafes & Airports?
+
+Free public Wi-Fi is convenient, but open networks carry risks because anyone sitting near you on the same network can potentially intercept unencrypted traffic or set up a fake lookalike network (an *"Evil Twin"* hotspot).
+
+#### How to Protect Yourself in 3 Simple Steps:
+1. **Never Do Banking or Sensitive Purchases on Public Wi-Fi**:
+   - Wait until you are on mobile cellular data (4G/5G) or a trusted home network before typing credit card numbers or banking passwords.
+2. **Look for the Padlock (\`https://\`) in Your Browser**:
+   - Modern websites use HTTPS encryption, meaning other people on the Wi-Fi cannot read your data in transit. If your browser says *"Not Secure"*, leave the page immediately.
+3. **Turn Off Auto-Connect**:
+   - In your phone/laptop Wi-Fi settings, turn off *"Automatically connect to open networks"*. This stops your phone from connecting to rogue hacker hotspots without your knowledge.
+4. **Use a VPN (Virtual Private Network)**:
+   - A VPN scrambles all your internet traffic into an encrypted tunnel so nobody on the public network can snoop on your activity.`,
+    });
+  }
+
+  // E. "Explain Cybersecurity Like I'm 5 / Simple Terms"
+  if (
+    msgLower.includes("like i'm 5") ||
+    msgLower.includes("like im 5") ||
+    msgLower.includes("simple terms") ||
+    msgLower.includes("simple words") ||
+    msgLower.includes("for beginners") ||
+    msgLower.includes("explain simply")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 🏰 [CYBERSECURITY SIMPLIFIED] The Castle Analogy
+
+Cybersecurity is simply the practice of keeping your digital life, files, and devices safe from thieves and unauthorized intruders.
+
+#### Imagine Your Computer or Network is a Castle:
+- 🚪 **The Doors and Windows = Network Ports**
+  - Your castle has different doors for different purposes (Front gate for guests, kitchen door for deliveries). In computers, these are called **Ports** (Port 80 for websites, Port 22 for remote logins). Unused doors should always be locked!
+- 🔑 **The Keys = Your Passwords & 2FA**
+  - A simple physical key can be copied easily. Two-Factor Authentication (2FA) is like requiring both a key AND a fingerprint scanner to open the castle door.
+- 💂 **The Security Guard = The Firewall**
+  - The guard stands at the main gate, checking the guest list and blocking unauthorized strangers.
+- 🚨 **The Smart Alarm System = Cybersicker's Autoencoder Scanner**
+  - The alarm learns the castle's normal rhythm (people walking normally during the day). If it detects strange creeping noises at 3 AM, it immediately rings the alarm!
+- 📜 **The Neighborhood Watch Bulletin = CVE & VirusTotal Intelligence**
+  - A shared list of known troublemakers and security flaws so every castle in the realm knows what to look out for.`,
+    });
+  }
+
+  // F. "What Does Cybersicker Do? / What Is This Site?"
+  if (
+    msgLower.includes("what does this") ||
+    msgLower.includes("what is this website") ||
+    msgLower.includes("what is this site") ||
+    msgLower.includes("how does this site work") ||
+    msgLower.includes("about cybersicker") ||
+    msgLower.includes("who made this")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 🛡️ [ABOUT CYBERSICKER] Welcome to the Autonomous Defense Workbench
+
+**Cybersicker** was created by **Vrishin Ram.K** as an autonomous Blue-Team cybersecurity analyst.
+
+#### In Plain English, What Does It Do?
+Think of Cybersicker like an **AI security guard and forensic detective for computer networks**:
+
+1. 🔎 **Traffic Anomaly Detection (AI Scanner)**:
+   - Just like an airport X-ray scanner flags suspicious baggage, Cybersicker uses a deep learning autoencoder to watch network traffic and alert you when abnormal or malicious flow patterns appear.
+2. 🛡️ **IP Threat Reputation (VirusTotal)**:
+   - Checks unknown IP addresses against 70+ security vendors worldwide to see if they belong to hackers, botnets, or known malicious servers.
+3. 🐛 **Software Bug Advisory (NIST CVE Database)**:
+   - Looks up known vulnerabilities in operating systems and apps (like the famous XZ-Utils backdoor CVE-2024-3094) and provides step-by-step fix instructions.
+4. 🌐 **Hardware Identification (IEEE MAC Lookup)**:
+   - Unmasks physical network cards to identify the exact device manufacturer (Raspberry Pi, Apple, Intel, Cisco, etc.).
+5. 📚 **Incident Response Playbooks (ChromaDB RAG)**:
+   - Instant step-by-step containment guides for attacks like Ransomware, SYN flood DDoS, and Botnets.
+
+#### Who Can Use It?
+- **Beginners & Curious Users**: Ask any question about staying safe online, spotting scams, and securing devices.
+- **Cybersecurity Professionals**: Run deep packet scans, investigate threat indicators, and correlate multi-vector incidents into comprehensive dossiers.`,
+    });
+  }
+
+  // G. "Social Media or Email Account Hacked"
+  if (
+    msgLower.includes("instagram hacked") ||
+    msgLower.includes("gmail hacked") ||
+    msgLower.includes("facebook hacked") ||
+    msgLower.includes("account hacked") ||
+    msgLower.includes("stolen account")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 🚨 [ACCOUNT RECOVERY GUIDE] What to Do If Your Social Media or Email Is Hacked
+
+If an unauthorized person has logged into your account or changed your profile, act fast to regain control:
+
+#### Immediate Step-by-Step Recovery:
+1. **Try the Official Account Recovery Link Right Away**:
+   - *Google / Gmail*: \`accounts.google.com/signin/recovery\`
+   - *Instagram*: \`instagram.com/hacked\`
+   - *Facebook*: \`facebook.com/hacked\`
+   - *Apple ID*: \`iforgot.apple.com\`
+2. **Check Your Email for "Email Changed" Notifications**:
+   - Most services send an emergency link: *"Did you change your email address? If not, click here to revert."* Click that link immediately from your inbox.
+3. **Log Out All Other Sessions**:
+   - Once back in, go to Settings -> Security -> **"Where You're Logged In"** and click **"Log out of all devices"** to kick the intruder out.
+4. **Change Your Password & Turn On 2FA**:
+   - Create a strong new passphrase that you have never used anywhere else.
+   - Set up an Authenticator app (like Google Authenticator or Microsoft Authenticator) for 2FA.
+5. **Check Account Settings for Hidden Forwarding Rules**:
+   - In Gmail/Outlook, check Settings -> **Forwarding & POP/IMAP** to ensure the hacker didn't set up an automatic rule forwarding your incoming emails to their address.`,
+    });
+  }
+
+  // H. "Computer Running Slow / Virus Check"
+  if (
+    msgLower.includes("slow computer") ||
+    msgLower.includes("computer is slow") ||
+    msgLower.includes("laptop is slow") ||
+    msgLower.includes("pc is slow") ||
+    msgLower.includes("why is my computer")
+  ) {
+    return NextResponse.json({
+      success: true,
+      response: `### 💻 [DEVICE PERFORMANCE & HEALTH] Why Is My Computer Slow & Is It a Virus?
+
+A slow computer can be caused by malware, but it is often due to background software buildup or storage bottlenecks.
+
+#### 1. How to Check If Malware Is the Cause:
+- Press \`Ctrl + Shift + Esc\` on Windows (or open **Activity Monitor** on Mac).
+- Look at the **CPU** and **Memory** column:
+  - If an unknown program with random letters (e.g. high-usage unknown background tasks) is using 80-100% of your CPU when idle, your machine might be infected with a crypto-miner or background trojan.
+- Run a scan using **Windows Security** (Full Scan) or **Malwarebytes** (free version).
+
+#### 2. Quick Clean-up Steps to Boost Speed:
+1. **Disable Startup Apps**: In Task Manager -> Startup tab, disable apps you don't need launching when Windows boots (Spotify, Discord, Cortana).
+2. **Free Up Hard Drive Space**: Keep at least 15-20% free space on your main drive (\`C:\`) so the operating system can manage virtual memory efficiently.
+3. **Restart Regularly**: Don't leave your computer sleeping for weeks; restarting clears temporary memory leaks and applies security patches.`,
     });
   }
 

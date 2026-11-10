@@ -192,8 +192,77 @@ export default function ChatFeed({
             </button>
           </div>
 
-          {/* 3 Bespoke Operational Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {/* Quick Guided Exploration: Everyday Protection & SOC Pro */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[0.68rem] text-[var(--accent-light)] uppercase tracking-wider font-semibold">
+                🛡️ Everyday Security (Ask in Plain English)
+              </span>
+              <span className="text-[0.65rem] text-[var(--text-muted)] font-mono">
+                Click any card to ask
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div
+                onClick={() => onSendPresetMessage("How do I know if my phone or computer has been hacked, and what should I do?")}
+                className="quick-action-card p-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-distinct)] cursor-pointer group"
+              >
+                <div className="font-mono text-[0.65rem] text-rose-400 uppercase font-semibold flex items-center justify-between">
+                  <span>Device Safety</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 opacity-70 group-hover:opacity-100" />
+                </div>
+                <div className="font-heading text-xs font-bold text-[var(--text-high)] mt-1 group-hover:text-white transition-colors">
+                  🛡️ Am I Hacked?
+                </div>
+                <p className="text-[0.7rem] text-[var(--text-muted)] mt-0.5 leading-snug">
+                  Symptoms of malware/spyware &amp; immediate steps to protect your data.
+                </p>
+              </div>
+
+              <div
+                onClick={() => onSendPresetMessage("How can I spot a fake phishing email or suspicious link?")}
+                className="quick-action-card p-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-distinct)] cursor-pointer group"
+              >
+                <div className="font-mono text-[0.65rem] text-amber-400 uppercase font-semibold flex items-center justify-between">
+                  <span>Scam Defense</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-70 group-hover:opacity-100" />
+                </div>
+                <div className="font-heading text-xs font-bold text-[var(--text-high)] mt-1 group-hover:text-white transition-colors">
+                  📧 Spot Scam Emails
+                </div>
+                <p className="text-[0.7rem] text-[var(--text-muted)] mt-0.5 leading-snug">
+                  Telltale signs of phishing messages and fake links before clicking.
+                </p>
+              </div>
+
+              <div
+                onClick={() => onSendPresetMessage("What is the easiest and safest way to create unbreakable passwords?")}
+                className="quick-action-card p-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-distinct)] cursor-pointer group"
+              >
+                <div className="font-mono text-[0.65rem] text-emerald-400 uppercase font-semibold flex items-center justify-between">
+                  <span>Passphrase Guide</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 opacity-70 group-hover:opacity-100" />
+                </div>
+                <div className="font-heading text-xs font-bold text-[var(--text-high)] mt-1 group-hover:text-white transition-colors">
+                  🔒 Safe Passwords
+                </div>
+                <p className="text-[0.7rem] text-[var(--text-muted)] mt-0.5 leading-snug">
+                  Why 4-word passphrases beat complex passwords every time.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 3 Bespoke Operational Cards (Pro SOC) */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[0.68rem] text-[var(--text-muted)] uppercase tracking-wider font-semibold">
+                ⚡ Advanced Blue-Team Operations (SOC Pro)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div
               onClick={() => onSendPresetMessage("Run an autoencoder anomaly scan on KDDTrain+.txt and report anomalies.")}
               className="quick-action-card p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-distinct)] cursor-pointer group"
@@ -243,6 +312,7 @@ export default function ChatFeed({
             </div>
           </div>
         </div>
+      </div>
       ) : (
         messages.map((msg, i) => {
           const { threatIp, threatCve, isDossier, verdict } = parseThreatIndicators(msg.content);
