@@ -228,7 +228,8 @@ You can trigger them naturally (e.g. *"Scan KDDTrain+.txt"*, *"Check IP 185.220.
   // 5. Greetings & Agent Identity
   const isGreeting =
     !hasExplicitIndicators &&
-    /\b(hi|hello|hey|greetings|welcome|who are you|about cybersicker|what is cybersicker|help)\b/i.test(rawMessage);
+    (/^\s*(hi|hello|hey|greetings|welcome|who are you|about cybersicker|what is cybersicker)\b/i.test(rawMessage) ||
+      (rawMessage.trim().length <= 6 && /\b(hi|hey|hello|help)\b/i.test(rawMessage)));
 
   if (isGreeting) {
     return NextResponse.json({
@@ -737,6 +738,34 @@ A structured incident response workflow ensures rapid containment and minimal bu
 4. **Eradication**: Remove backdoors, patches, wipe persistent rootkits.
 5. **Recovery**: Restore verified clean backups, test services in isolated sandbox.
 6. **Post-Incident Lessons Learned**: Root cause analysis, update detection threshold $\\tau$, and expand ChromaDB SOP playbooks.`,
+    });
+  }
+
+  if (msgLower.includes("interview") || msgLower.includes("soc analyst") || msgLower.includes("career")) {
+    return NextResponse.json({
+      success: true,
+      response: `### [SOC ANALYST INTERVIEW PREPARATION] Blue-Team Core Knowledge
+
+To excel in a Blue-Team SOC Analyst (Tier 1/2) technical interview:
+
+#### 1. Core Technical Domains Tested:
+- **Incident Response Phases (NIST PICERL)**: Preparation $\\rightarrow$ Detection & Analysis $\\rightarrow$ Containment $\\rightarrow$ Eradication $\\rightarrow$ Recovery $\\rightarrow$ Post-Incident / Lessons Learned.
+- **Network Fundamentals**: TCP 3-Way Handshake (SYN $\\rightarrow$ SYN-ACK $\\rightarrow$ ACK), OSI 7 Layers vs TCP/IP 4 Layers, DNS resolution flow, difference between TCP & UDP.
+- **Common Port Identification**:
+  - Port 22 (SSH), 53 (DNS), 80 (HTTP), 443 (HTTPS), 3389 (RDP), 445 (SMB), 88 (Kerberos).
+- **Attack Indicators & Triage**:
+  - *Brute-Force*: High volume of Event ID 4625 (Failed Logon) or SSH \`Failed password\` within short time window.
+  - *Beaconing*: Regular heartbeat outbound connection intervals (jitter analysis).
+  - *Lateral Movement*: Event ID 4624 Type 3 (Network Logon) using PsExec, WMI, or RDP.
+
+#### 2. Practical Scenario Question to Expect:
+*"A workstation is communicating with a known malicious C2 IP address at 2 AM. What are your immediate actions?"*
+1. **Quarantine**: Immediately isolate the host from the network (VLAN shift or EDR network isolation) to stop data exfiltration.
+2. **Preserve Volatile Memory**: Capture RAM dump before shutting down the machine.
+3. **Analyze Persistence**: Inspect scheduled tasks, registry Run keys (\`HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\`), and cron jobs.
+4. **Enrich Threat Intel**: Check destination IP on VirusTotal and pull associated hashes/domains.
+
+> 💡 **Tip:** Connect a free [Google Gemini API Key](https://aistudio.google.com/app/apikey) in **AI ENGINE** to run an interactive mock interview with Cybersicker!`,
     });
   }
 
