@@ -1,429 +1,188 @@
-# CYBERSICKER — Agentic AI Cyberattack Detection for IoT Environments
+<div align="center">
 
-> **Autonomous LLM-Powered Security Operations Center for IoT Threat Detection & Response**  
-> Built by **Vrishin Ram.K**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070B14,50:0F2922,100:00D4AA&height=210&section=header&text=CYBERSICKER&fontSize=52&fontColor=FFFFFF&fontAlignY=38&desc=Autonomous%20Agentic%20AI%20SOC%20for%20IoT%20Threat%20Detection%20%26%20Response&descAlignY=58&descSize=16" width="100%" alt="CYBERSICKER Banner"/>
 
-[![Agentic AI](https://img.shields.io/badge/Type-Agentic%20AI-purple)](https://python.langchain.com/docs/concepts/agents)
-[![Python](https://img.shields.io/badge/Python-3.9+-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](#license)
-[![LLM](https://img.shields.io/badge/LLM-Google%20Gemini%202.5%20Flash-red)](https://ai.google.dev/)
+<img src="logo.png" alt="CYBERSICKER Logo" width="140"/>
 
----
+<p>
+  <strong>A dual-core autonomous blue-team SOC platform fusing a Google Gemini 2.5 Flash LangChain agent with deep-learning autoencoder anomaly detection for IoT environments.</strong>
+</p>
 
-## 🎯 Project Overview
+<p>
+  <a href="https://cybersicker-soc.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-cybersicker--soc.vercel.app-00D4AA?style=for-the-badge&logo=vercel&logoColor=black" alt="Live Demo"/></a>
+  <img src="https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.9+"/>
+  <img src="https://img.shields.io/badge/LLM-Gemini%202.5%20Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini 2.5 Flash"/>
+  <img src="https://img.shields.io/badge/Agent-LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain"/>
+  <img src="https://img.shields.io/badge/License-MIT-00D4AA?style=for-the-badge" alt="MIT License"/>
+</p>
 
-**CYBERSICKER** is a **dual-core intelligent system** that fuses **agentic AI** with **IoT cyberattack detection**:
+<p>
+  <a href="#-overview">Overview</a> &bull;
+  <a href="#-key-features">Features</a> &bull;
+  <a href="#-architecture">Architecture</a> &bull;
+  <a href="#-tech-stack">Tech Stack</a> &bull;
+  <a href="#-quick-start">Quick Start</a> &bull;
+  <a href="#-project-structure">Structure</a>
+</p>
 
-🤖 **Agentic AI Core:** Autonomous LLM agent (Google Gemini 2.5 Flash) that orchestrates 5+ security tools to investigate threats, query threat intelligence APIs, and consult incident response playbooks.  
-🔍 **Detection Core:** Deep learning autoencoder + ML anomaly detection on network traffic to identify botnet infections, DDoS attacks, ransomware, and lateral movement in IoT environments.
-
-It simulates an **autonomous blue-team SOC analyst** that can independently reason, make decisions, and respond to security incidents in real-time.
-
-### The Dual-Core System
-
-#### 🤖 **Agentic AI Engine**
-- **Brain:** Google Gemini 2.5 Flash LLM
-- **Framework:** LangChain agent orchestrator
-- **Tools:** 5 autonomous security investigation tools
-  - Network anomaly scanner (autoencoder)
-  - VirusTotal IP reputation checker
-  - MAC address device lookup
-  - NIST CVE database queries
-  - Incident response playbook consultant (RAG)
-- **Capability:** Autonomous reasoning, tool selection, threat analysis
-
-#### 🔍 **IoT Threat Detection**
-- **Algorithm:** Deep neural network autoencoder + PCA
-- **Dataset:** NSL-KDD (19 MB labeled network traffic)
-- **Detects:** Botnet infections, DDoS floods, ransomware, lateral movement
-- **Accuracy:** Real-time anomaly scoring (MSE threshold-based)
-- **Output:** Flagged records with anomaly count & percentage
+</div>
 
 ---
 
-## 🏗️ Technology Stack
+## 🎯 Overview
+
+**CYBERSICKER** is a **dual-core intelligent security platform** built for autonomous IoT cyberattack detection, triage, and incident response. It pairs a **Google Gemini 2.5 Flash** LangChain agent orchestrating 5 live security investigation tools with a **TensorFlow/Keras autoencoder + PCA** anomaly detector trained on the NSL-KDD traffic dataset.
+
+> [!IMPORTANT]
+> This tool is designed for **authorized security testing, blue-team simulation, and defensive research only**. Always obtain proper authorization before assessing any network or system.
+
+---
+
+## ✨ Key Features
+
+| Module | Capability |
+| :--- | :--- |
+| **Agentic AI Core** | Autonomous Gemini 2.5 Flash orchestrator (`LangChain`) selecting and chaining 5 security tools in real time |
+| **IoT Anomaly Detection Core** | Deep autoencoder (`Dense(16) -> Dense(8) -> Dense(16)`) + PCA (95% variance) flagging botnets, DDoS floods, ransomware &amp; lateral movement via MSE threshold (`> 0.5`) |
+| **Threat Intelligence Tools** | VirusTotal IP reputation checks, MAC vendor OUI lookup (`macvendors.com`), and NIST NVD CVE/CVSS queries |
+| **Incident Response Playbook RAG** | ChromaDB + HuggingFace embeddings over `playbook.env.txt` (380-line NIST CSF 2.0 &amp; MITRE ATT&amp;CK aligned SOPs) |
+| **Dual Interface** | Custom dark-themed **Streamlit SOC Dashboard** (`app.py`), **CLI Terminal Agent** (`agent.py`), FastAPI backend (`api.py`), and optional **Next.js** dashboard (`frontend/`) |
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    U["Analyst / User Input (Dashboard or CLI)"] --> AG["Gemini 2.5 Flash Agent (LangChain Orchestrator)"]
+    AG --> T1["Network Scanner (Autoencoder + PCA)"]
+    AG --> T2["VirusTotal API (IP Reputation)"]
+    AG --> T3["NIST NVD API (CVE Lookup)"]
+    AG --> T4["MAC Vendor API (IoT Inventory)"]
+    AG --> T5["Playbook RAG (ChromaDB + HF Embeddings)"]
+    T1 --> R["Formatted SOC Incident Report"]
+    T2 --> R
+    T3 --> R
+    T4 --> R
+    T5 --> R
+```
+
+### Autoencoder Pipeline &amp; Dataset
+
+- **Dataset**: `KDDTrain+.txt` (NSL-KDD, ~19 MB, 125,973 records across TCP/UDP/ICMP; labels: DoS, Probe, R2L, U2R, Normal)
+- **Flow**: Numeric columns → `StandardScaler` → `PCA (95% variance)` → Autoencoder (5 epochs, batch size 256) → MSE reconstruction error (`> 0.5` flagged)
+- **Playbook Coverage (`playbook.env.txt`)**: SOP-001 (IoT Botnet: Mirai/Mozi), SOP-002 (ICMP Flood/DDoS), SOP-003 (IoT Ransomware), NIST CSF 2.0, MITRE ATT&amp;CK for ICS/IoT, SEV-1 to SEV-4 escalation matrix, and 5-VLAN zero-trust isolation
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
-|---|---|
-| **Frontend / Dashboard** | Streamlit (Python) with custom military-grade dark CSS |
-| **LLM Brain** | Google Gemini 2.5 Flash via `langchain_google_genai` |
-| **Agent Framework** | LangChain (`create_agent`, `@tool` decorators) |
-| **Anomaly Detection ML** | TensorFlow/Keras Autoencoder + Scikit-Learn (PCA, StandardScaler) |
-| **Playbook RAG** | LangChain `TextLoader` → `CharacterTextSplitter` → `HuggingFaceEmbeddings` → `ChromaDB` |
-| **Threat Intelligence** | VirusTotal API, NIST NVD API, macvendors.com API |
-| **Dataset** | KDD Cup 1999 (NSL-KDD) — 19 MB network traffic dataset |
+| :--- | :--- |
+| **Dashboards &amp; API** | Streamlit, FastAPI, Uvicorn, optional Next.js TypeScript (`frontend/`) |
+| **LLM &amp; Orchestration** | Google Gemini 2.5 Flash, LangChain (`langchain-google-genai`, `langchain-openai`, `langchain-groq`) |
+| **ML &amp; Anomaly Detection** | TensorFlow / Keras Autoencoder, Scikit-learn (`PCA`, `StandardScaler`), Pandas, NumPy |
+| **Playbook RAG** | ChromaDB, `sentence-transformers` (`HuggingFaceEmbeddings`) |
+| **Threat Intelligence** | VirusTotal API, NIST NVD API, `macvendors.com` API |
+| **Deployment &amp; Testing** | Docker, `docker-compose.yml`, `Makefile`, Pytest (`tests/`) |
 
 ---
 
-## 🔄 Architecture
+## 🚀 Quick Start
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      👤 User Input                          │
-│              (Chat Dashboard or CLI Terminal)               │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-        ┌────────────────────────────────┐
-        │  🤖 Gemini 2.5 Flash Agent     │
-        │      (LangChain Orchestrator)  │
-        └────────────────────────────────┘
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-        ▼                ▼                ▼
-   Network Scanner  VirusTotal API   NIST CVE DB
-   (Autoencoder)    IP Reputation    CVE Lookup
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-        ▼                ▼                ▼
-   MAC Vendor      Playbook RAG    Incident Response
-   Lookup          (ChromaDB)       Strategy
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-                         ▼
-        ┌────────────────────────────────┐
-        │   📊 Formatted SOC Report      │
-        │   (Dashboard or Terminal)      │
-        └────────────────────────────────┘
-```
-
----
-
-## 📁 File Structure
-
-### Core Components
-
-| File | Lines | Description |
-|---|---|---|
-| **app.py** | 542 | Streamlit SOC dashboard with cyberpunk UI, agent integration |
-| **agent.py** | 121 | CLI terminal agent for direct command-line interaction |
-| **autoencoder.py** | 49 | Deep neural network for anomaly detection in network traffic |
-| **api.py** | — | Shared API client utilities |
-| **cyber_test.py** | 14 | Test script for Gemini API connectivity |
-
-### Configuration & Data
-
-| File | Description |
-|---|---|
-| **playbook.env.txt** | 380-line incident response playbook (NIST CSF 2.0 + MITRE ATT&CK aligned) |
-| **KDDTrain+.txt** | ~19 MB NSL-KDD network traffic dataset (labeled for supervised learning) |
-| **scitely_models.json** | Threat model configurations |
-| **playbook.env.txt** | IR playbook v2.0 |
-| **requirements.txt** | Python package dependencies |
-
-### Frontend (Next.js Optional)
-
-| Path | Purpose |
-|---|---|
-| **frontend/** | Optional Next.js TypeScript dashboard (alternative to Streamlit) |
-
----
-
-## 🛠️ Installation
-
-### Prerequisites
-- **Python 3.9+**
-- **pip** package manager
-- **Google API Key** (for Gemini LLM)
-- **VirusTotal API Key** (optional, for IP reputation checks)
-
-### Setup
+### 1. Clone &amp; Install
 
 ```bash
-# Clone the repository
 git clone https://github.com/Vrishinram/Cybersicker.git
 cd Cybersicker
 
-# Create virtual environment (recommended)
 python -m venv venv
-venv\Scripts\activate  # On Windows
-source venv/bin/activate  # On macOS/Linux
+# Windows: venv\Scripts\activate
+# macOS/Linux: source venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
-
-# Configure API keys
-# Option 1: Create .env file
-echo GOOGLE_API_KEY=your_api_key_here > .env
-echo VT_API_KEY=your_virustotal_key_here >> .env
-
-# Option 2: Export as environment variables
-set GOOGLE_API_KEY=your_api_key_here      # Windows
-set VT_API_KEY=your_virustotal_key_here   # Windows
-
-export GOOGLE_API_KEY=your_api_key_here   # macOS/Linux
-export VT_API_KEY=your_virustotal_key_here  # macOS/Linux
 ```
 
----
+### 2. Configure Environment Variables
 
-## 🚀 Usage
+Copy `.env.example` to `.env` and add your keys:
 
-### 1. Streamlit Dashboard (Recommended)
+```env
+GOOGLE_API_KEY="your_google_gemini_api_key"   # Required
+VT_API_KEY="your_virustotal_api_key"          # Optional (IP reputation)
+```
+
+### 3. Run
 
 ```bash
+# Streamlit SOC Dashboard (http://localhost:8501)
 streamlit run app.py
-```
 
-Then open `http://localhost:8501` in your browser.
-
-**Features:**
-- 🎨 Cyberpunk military SOC aesthetic
-- 💬 Chat-based threat investigation
-- 📊 Real-time metric cards
-- 🔄 Autonomous tool orchestration
-
-### 2. CLI Terminal Agent
-
-```bash
+# Or CLI Terminal Agent
 python agent.py
+
+# Or run tests
+pytest
 ```
 
-**Example commands:**
-```
-> scan d:\CYBERSICKER\KDDTrain+.txt
+**Example CLI prompts:**
+```text
+> scan KDDTrain+.txt
 > check ip 8.8.8.8
 > lookup mac 00:1A:2B:3C:4D:5E
 > cve sudo
 > playbook botnet response
 ```
 
----
+### Core Agent Tool Signatures
 
-## 🔧 Core Tools (Agent Capabilities)
-
-### 1. Network Scanner
 ```python
 network_scanner(file_path: str) -> str
-```
-- Scans CSV/TXT network traffic logs
-- Uses autoencoder to detect anomalies
-- Returns count and percentage of anomalies
-
-### 2. IP Reputation Check
-```python
 check_ip_virustotal(ip_address: str) -> str
-```
-- Queries VirusTotal API
-- Returns vendor detections and confidence scores
-- Identifies malicious IPs
-
-### 3. MAC Address Lookup
-```python
 lookup_mac_address(mac: str) -> str
-```
-- Identifies device manufacturer from OUI
-- Uses macvendors.com API
-- Useful for IoT device inventory
-
-### 4. CVE Database Query
-```python
 query_cve_database(product: str) -> str
-```
-- Retrieves vulnerabilities from NIST NVD API
-- Returns CVSS scores and severity
-- Links to official CVE records
-
-### 5. Incident Response Playbook
-```python
 consult_playbook(query: str) -> str
 ```
-- Semantic search over playbook using RAG
-- Uses ChromaDB + HuggingFace embeddings
-- Returns relevant incident response procedures
 
 ---
 
-## 📊 Machine Learning Details
+## 📁 Project Structure
 
-### Autoencoder Architecture
-
-A deep neural network trained on normal network traffic:
-
+```text
+Cybersicker/
+├── app.py                  # Streamlit SOC dashboard
+├── agent.py                # CLI terminal agent
+├── api.py                  # FastAPI backend service
+├── autoencoder.py          # Keras autoencoder + PCA anomaly detector
+├── tools.py                # Security investigation tool definitions
+├── playbook.env.txt        # 380-line NIST CSF 2.0 + MITRE ATT&CK IR playbook
+├── KDDTrain+.txt           # NSL-KDD network traffic dataset (~19 MB)
+├── frontend/               # Optional Next.js TypeScript SOC dashboard
+├── tests/                  # Pytest suite (autoencoder & tools)
+├── Dockerfile              # Container build
+├── docker-compose.yml      # Multi-service orchestration
+├── pyproject.toml          # Project metadata & pytest config
+└── requirements.txt        # Python dependencies
 ```
-Input Layer (n features via PCA)
-    ↓
-Dense(16, ReLU)  [Encoder 1]
-    ↓
-Dense(8, ReLU)   [Bottleneck]
-    ↓
-Dense(16, ReLU)  [Decoder 1]
-    ↓
-Dense(n, Linear) [Output]
-```
-
-**Training Pipeline:**
-1. Extract numeric columns from CSV
-2. Apply StandardScaler normalization
-3. Apply PCA (95% variance retention) for dimensionality reduction
-4. Train autoencoder on normal traffic (5 epochs, batch size 256)
-5. Calculate Mean Squared Error (MSE) for each record
-6. Flag records with MSE > 0.5 as anomalies
-
-**Dataset:** NSL-KDD (19 MB)
-- 125,973 training records
-- Protocol types: TCP, UDP, ICMP
-- Attack labels: DoS, Probe, R2L, U2R, Normal
-
----
-
-## 📋 Incident Response Playbook
-
-The **playbook.env.txt** includes:
-
-### Standard Operating Procedures (SOPs)
-- **SOP-001:** IoT Botnet Infection Response (Mirai, Mozi, etc.)
-- **SOP-002:** ICMP Flood / DDoS Mitigation
-- **SOP-003:** IoT Ransomware Containment
-
-### Frameworks
-- **NIST CSF 2.0** compliance mapping
-- **MITRE ATT&CK for ICS/IoT** tactic coverage
-- **Escalation Matrix** (SEV-1 to SEV-4)
-
-### Network Architecture
-- 5-VLAN isolation strategy
-- Inter-VLAN ACL rules for zero-trust
-- Evidence preservation & chain of custody
-
----
-
-## 🔐 Configuration
-
-### Environment Variables
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `GOOGLE_API_KEY` | ✅ Yes | Google Gemini API access |
-| `VT_API_KEY` | ❌ No | VirusTotal threat intelligence |
-
-### API Updates
-
-Update `.env` file or run:
-```bash
-# Windows
-set GOOGLE_API_KEY=new_key
-
-# macOS/Linux
-export GOOGLE_API_KEY=new_key
-```
-
----
-
-## 📦 Dependencies
-
-See `requirements.txt`:
-
-```
-streamlit>=1.28.0
-langchain>=0.1.0
-langchain-google-genai>=0.0.0
-google-generativeai>=0.3.0
-tensorflow>=2.13.0
-scikit-learn>=1.3.0
-pandas>=2.0.0
-numpy>=1.24.0
-chromadb>=0.4.0
-sentence-transformers>=2.2.0
-requests>=2.31.0
-python-dotenv>=1.0.0
-```
-
-Install all at once:
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🧪 Testing
-
-### Test Gemini API Connection
-
-```bash
-python cyber_test.py
-```
-
-### Test Individual Tools
-
-```python
-# Test autoencoder
-from autoencoder import analyze_network_data
-df = pd.read_csv("KDDTrain+.txt")
-anomalies = analyze_network_data(df)
-
-# Test VirusTotal
-from agent import check_ip_virustotal
-result = check_ip_virustotal("1.1.1.1")
-```
-
----
-
-## 📈 Performance Metrics
-
-- **Autoencoder Training:** ~30 seconds on modern CPU
-- **Anomaly Detection:** ~2-5 seconds per scan (19 MB dataset)
-- **API Response:** ~1-3 seconds (VirusTotal, CVE DB)
-- **LLM Reasoning:** ~2-5 seconds (Gemini)
-
----
-
-## 🏆 Use Cases
-
-1. **IoT Botnet Detection** - Identify Mirai/Mozi command & control traffic
-2. **DDoS Mitigation** - Detect volumetric attacks via ICMP/SYN anomalies
-3. **Threat Intelligence Integration** - Correlate internal logs with external feeds
-4. **Incident Response Automation** - Autonomous investigation & playbook consultation
-5. **Security Awareness Training** - Blue-team SOC analyst simulation
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) file for details.
+Distributed under the **MIT License** — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 👤 Author
+<div align="center">
 
-**Vrishin Ram.K**  
-📧 [Contact](mailto:vrishinram.k@dsu.edu.in)
+<p><strong>Built with 🛡️ by Vrishin Ram K</strong></p>
 
----
-
-## 🔗 Resources
-
-- **Google Gemini API:** https://ai.google.dev/
-- **LangChain:** https://python.langchain.com/
-- **VirusTotal API:** https://www.virustotal.com/api/
-- **NIST NVD:** https://nvd.nist.gov/
-- **NSL-KDD Dataset:** https://www.unb.ca/cic/datasets/nsl-kdd.html
-- **MITRE ATT&CK:** https://attack.mitre.org/
-
----
-
-## ⚠️ Disclaimer
-
-This tool is designed for **authorized security testing and research only**. Unauthorized access to computer systems is illegal. Always obtain proper authorization before conducting security assessments.
-
----
-
-<p align="center">
-  <strong>Made with 🛡️ for cybersecurity</strong>
+<p>
+  <a href="https://github.com/Vrishinram"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://linkedin.com/in/vrishin-ram-k"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://portfolio-vrishinrams-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-00D4AA?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Portfolio"/></a>
 </p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070B14,50:0F2922,100:00D4AA&height=90&section=footer" width="100%" alt="Footer Wave"/>
+
+</div>
