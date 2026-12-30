@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070B14,50:0F2922,100:00D4AA&height=210&section=header&text=CYBERSICKER&fontSize=52&fontColor=FFFFFF&fontAlignY=38&desc=Autonomous%20Agentic%20AI%20SOC%20for%20IoT%20Threat%20Detection%20%26%20Response&descAlignY=58&descSize=16" width="100%" alt="CYBERSICKER Banner"/>
+<img src="docs/banner.svg" width="100%" alt="CYBERSICKER Banner"/>
 
 <img src="logo.png" alt="CYBERSICKER Logo" width="140"/>
 
@@ -183,6 +183,6 @@ Distributed under the **MIT License** — see [LICENSE](LICENSE) for details.
   <a href="https://portfolio-vrishinrams-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-00D4AA?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Portfolio"/></a>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070B14,50:0F2922,100:00D4AA&height=90&section=footer" width="100%" alt="Footer Wave"/>
+<img src="docs/footer.svg" width="100%" alt="Footer Wave"/>
 
 </div>

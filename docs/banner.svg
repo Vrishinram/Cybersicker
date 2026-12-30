@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="CYBERSICKER — Agentic AI Security Operations Center for IoT threat response">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="52%" stop-color="#0A1124"/>
+      <stop offset="100%" stop-color="#060A14"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#00D4AA" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="embGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00FF88" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#00D4AA" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="14%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#00FF88" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#00D4AA" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#00FF88" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="88%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#00D4AA" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gridFade" cx="52%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect width="1200" height="320" fill="url(#gridFade)"/>
+    </mask>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#00D4AA" fill-opacity="0.35"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="318" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base dark obsidian canvas -->
+    <rect width="1200" height="320" fill="url(#bgGrad)"/>
+    <rect width="1200" height="320" fill="url(#orb1)"/>
+    <rect width="1200" height="320" fill="url(#orb2)"/>
+    <rect width="1200" height="320" fill="url(#dotGrid)" mask="url(#gridMask)"/>
+
+    <!-- Subtle right-side geometric motif -->
+    
+            <g fill="none" stroke="#00FF88" stroke-width="1.4" opacity="0.18">
+              <circle cx="1085" cy="155" r="45"/>
+              <circle cx="1085" cy="155" r="85"/>
+              <circle cx="1085" cy="155" r="128" stroke-dasharray="6 8"/>
+              <line x1="950" y1="155" x2="1200" y2="155"/>
+              <line x1="1085" y1="20" x2="1085" y2="290"/>
+              <circle cx="1028" cy="112" r="4" fill="#00D4AA" opacity="0.9"/>
+              <circle cx="1138" cy="198" r="3.5" fill="#0EA5E9" opacity="0.9"/>
+            </g>
+
+    <!-- Gentle animated holographic light sweep -->
+    <rect x="-320" y="-40" width="260" height="420" fill="url(#sweepGrad)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="1760 0" dur="8.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bottom ambient dual sine wave -->
+    <path d="M0 294 Q300 264 600 292 T1200 286 L1200 320 L0 320 Z" fill="url(#waveGrad)" opacity="0.22">
+      <animate attributeName="d" dur="14s" repeatCount="indefinite"
+        values="M0 294 Q300 264 600 292 T1200 286 L1200 320 L0 320 Z;
+                M0 286 Q300 306 600 278 T1200 296 L1200 320 L0 320 Z;
+                M0 294 Q300 264 600 292 T1200 286 L1200 320 L0 320 Z"/>
+    </path>
+    <path d="M0 302 Q320 278 640 300 T1200 292 L1200 320 L0 320 Z" fill="url(#waveGrad)" opacity="0.16">
+      <animate attributeName="d" dur="11s" repeatCount="indefinite"
+        values="M0 302 Q320 278 640 300 T1200 292 L1200 320 L0 320 Z;
+                M0 294 Q320 310 640 286 T1200 304 L1200 320 L0 320 Z;
+                M0 302 Q320 278 640 300 T1200 292 L1200 320 L0 320 Z"/>
+    </path>
+
+    <!-- Corner HUD reticle brackets -->
+    <g fill="none" stroke="#00D4AA" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round">
+      <path d="M24 44 V24 H44"/>
+      <path d="M1156 24 H1176 V44"/>
+      <path d="M24 276 V296 H44"/>
+      <path d="M1156 296 H1176 V276"/>
+    </g>
+
+    <!-- Top specular highlight bar -->
+    <line x1="60" y1="2" x2="1140" y2="2" stroke="url(#borderGrad)" stroke-width="2" opacity="0.85"/>
+
+    <!-- Left emblem squircle medallion -->
+    <circle cx="136" cy="156" r="82" fill="none" stroke="#00FF88" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 6"/>
+    <rect x="68" y="88" width="136" height="136" rx="28" fill="#0B1328" fill-opacity="0.84" stroke="url(#embGrad)" stroke-width="2.2"/>
+    <rect x="74" y="94" width="124" height="124" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <g transform="translate(136,156)">
+      
+            <circle cx="0" cy="0" r="30" fill="#00FF88" fill-opacity="0.08" stroke="url(#embGrad)" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="19" fill="none" stroke="#00D4AA" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.75"/>
+            <circle cx="0" cy="0" r="8" fill="#00FF88" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M0 0 L24 -16 A30 30 0 0 0 4 -30 Z" fill="#00FF88" fill-opacity="0.35">
+              <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <circle cx="15" cy="-10" r="2.5" fill="#FFFFFF"/>
+            <circle cx="-13" cy="12" r="2.2" fill="#0EA5E9"/>
+    </g>
+
+    <!-- Right-side HUD category pill -->
+    <rect x="248" y="54" width="196" height="28" rx="14" fill="#0F172A" fill-opacity="0.8" stroke="#00FF88" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="266" cy="68" r="4" fill="#00FF88">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="279" y="72.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#00FF88">AUTONOMOUS SOC / IOT</text>
+
+    <!-- Main display title -->
+    <text x="246" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-0.8" fill="url(#titleGrad)">CYBERSICKER</text>
+
+    <!-- Crisp subtitle -->
+    <text x="248" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#CBD5E1">Agentic AI Security Operations Center for IoT threat response</text>
+
+    <!-- Dynamic tech chips -->
+    <rect x="248" y="220" width="159" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#00D4AA" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="327.5" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">Gemini 2.5 Flash</text>
+    <rect x="419" y="220" width="102" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#00D4AA" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="470.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">LangChain</text>
+    <rect x="533" y="220" width="119" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#00D4AA" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="592.5" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">Autoencoder</text>
+    <rect x="664" y="220" width="86" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#00D4AA" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="707.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">NSL-KDD</text>
+  </g>
+
+  <!-- Crisp outer rounded frame -->
+  <rect x="1" y="1" width="1198" height="318" rx="20" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+</svg>
